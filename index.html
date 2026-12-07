@@ -20,6 +20,7 @@ nav button{flex:1;background:none;color:var(--mu);border-radius:0;font-size:12px
 .r{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.r:last-child{border:0}
 .big{font-size:26px;font-weight:700;color:var(--pr)}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .doc{background:#fff;color:#000;padding:16px;border:1px solid #000;font-size:13px;line-height:1.6}.sg{display:inline-block;width:45%;border-top:1px solid #000;margin-top:34px;font-size:12px}
+.hero{background:linear-gradient(135deg,var(--pr),#0f4a30);color:var(--pt);border-radius:16px;padding:20px;text-align:center;margin-bottom:10px}.logo{width:64px;height:64px;border-radius:16px;background:#ffffff33;display:inline-flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}.hero b{display:block;font-size:20px;margin:8px 0}.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:4px 0 8px}.fill{height:100%;background:var(--pr);border-radius:6px}.n{background:var(--pr);color:var(--pt);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:700}.st{display:flex;gap:10px;align-items:center;padding:8px 0}
 @media print{header,nav,.np{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}@page{size:A4;margin:12mm}}
 </style></head><body>
 <header><h1>KAFI EQUB – ካፊ ዕቁብ</h1><span><button id="lg"></button> <button id="so">⎋</button></span></header>
@@ -36,7 +37,7 @@ cash:['ጥሬ ገንዘብ','Cash'],tele:['ቴሌብር','Telebirr'],bank:['ባ�
 rc:['ደረሰኝ','Receipt'],pr:['አትም / PDF','Print / PDF'],back:['ተመለስ','Back'],payer:['ከፋይ','Payer'],recv:['ተቀባይ','Receiver'],w1:['ምስክር 1','Witness 1'],w2:['ምስክር 2','Witness 2'],
 words:['መጠን በፊደል','Amount in words'],rep:['የመክፈያ ቀኖች','Repayment dates'],sign:['ፊርማ','Signature'],fp:['የጣት አሻራ','Fingerprint'],
 agt:['የቅድሚያ ክፍያ ስምምነት','Advance Payment Agreement'],dflt:['በጊዜው ካልተከፈለ ተበዳሪው ሙሉውን ቀሪ ገንዘብ ወዲያውኑ የመክፈል እና የሕግ ወጪዎችን የመሸፈን ግዴታ አለበት።','If payment is not made on time, the payer must immediately repay the full balance and cover legal costs.'],
-ex:['ውሳኔ','Admin'],in:['ግባ','Sign in'],out:['ውጣ','Menu'],reg:['ራስዎን ይመዝገቡ','Register yourself'],rem:['ማስታወሻ: ክፍያ የደረሰባቸው','Reminders: due / overdue'],
+ex:['ውሳኔ','Admin'],hero:['ካፊ ዕቁብ','KAFI EQUB'],h2:['በአንድነት እንቆጥብ፤ በተራ እንጠቀም','Save together, receive in turn'],j1:['በስልክ ቁጥርዎ ይግቡ','Log in with your phone number'],j2:['ራስዎን ይመዝገቡ','Register yourself'],j3:['ክፍያዎን እና ተራዎን ይከታተሉ','Track your payments and payout turn'],prog:['ሂደት','Progress'],turn:['የእርስዎ ተራ','Your turn'],in:['ግባ','Sign in'],out:['ውጣ','Menu'],reg:['ራስዎን ይመዝገቡ','Register yourself'],rem:['ማስታወሻ: ክፍያ የደረሰባቸው','Reminders: due / overdue'],
 nol:['ለመግባት በClaude መለያዎ ይግቡ።','Please sign in with your Claude account.'],pend:['አስተዳዳሪው እስኪያስገባ ድረስ ይጠብቁ።','Waiting for the administrator to set up the equb.'],
 paid:['የከፈሉት','Paid'],exp:['መከፈል የነበረበት','Expected'],add:['ጨምር','Add'],ref:['ማጣቀሻ','Ref']};
 let L=localStorage.getItem('l')||'am';try{}catch(e){}
@@ -56,12 +57,14 @@ function bal(id){const c=S.cycle;if(!c)return{e:0,p:0,o:0};const e=steps()*c.amo
 function sub(col,k){db.collection(col).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>{})}
 const CFG={apiKey:"AIzaSyBizT8d2N48LySavKTtC_PKcXHfV6Ain1M",authDomain:"kafi-equb.firebaseapp.com",projectId:"kafi-equb",storageBucket:"kafi-equb.firebasestorage.app",messagingSenderId:"532822923553",appId:"1:532822923553:web:14eb096cc95f52535c0660",admin:"+251926357594"};
 firebase.initializeApp(CFG);const auth=firebase.auth(),fs=firebase.firestore();fs.enablePersistence().catch(()=>{});let subd=0,conf;
-function login(){m.innerHTML=`<div class=c><h2>${t('in')}</h2><input id=ph type=tel placeholder="+2519XXXXXXXX"><button id=sc>SMS</button><div id=cd style="display:none"><input id=co inputmode=numeric placeholder="Code"><button id=vc>OK</button></div></div>`;
+const bar=(p,e)=>`<div class=bar><div class=fill style="width:${e?Math.min(100,Math.round(p*100/e)):0}%"></div></div>`;
+const hero=()=>`<div class=hero><div class=logo>ካ</div><b>${t('hero')}</b><div>${t('h2')}</div></div><div class=c>${['j1','j2','j3'].map((k,i)=>`<div class=st><span class=n>${i+1}</span><span>${t(k)}</span></div>`).join('')}</div>`;
+function login(){m.innerHTML=hero()+`<div class=c><h2>${t('in')}</h2><input id=ph type=tel placeholder="+2519XXXXXXXX"><button id=sc>SMS</button><div id=cd style="display:none"><input id=co inputmode=numeric placeholder="Code"><button id=vc>OK</button></div></div>`;
  const v=new firebase.auth.RecaptchaVerifier('sc',{size:'invisible'});
  document.getElementById('sc').onclick=()=>auth.signInWithPhoneNumber(document.getElementById('ph').value.trim(),v).then(r=>{conf=r;document.getElementById('cd').style.display='block'}).catch(e=>alert(e.message));
  document.getElementById('vc').onclick=()=>conf.confirm(document.getElementById('co').value.trim()).catch(e=>alert(e.message))}
 function init(){
- document.getElementById('lg').onclick=()=>{L=L=='am'?'en':'am';localStorage.setItem('l',L);draw()};
+ document.getElementById('lg').onclick=()=>{L=L=='am'?'en':'am';localStorage.setItem('l',L);db?draw():login()};
  document.getElementById('so').onclick=()=>auth.signOut();
  auth.onAuthStateChanged(u=>{if(!u){db=null;document.getElementById('nv').innerHTML='';return login()}
   me=u.uid;admin=u.phoneNumber===CFG.admin;tab=admin?'dash':'me';db=fs;
@@ -76,9 +79,9 @@ function draw(){document.getElementById('lg').textContent=L=='am'?'EN':'አማ';
  const f={dash,mem,eq,pay,ag,me:mine}[tab];m.innerHTML=view?view():f();bind()}
 function bind(){m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>A[b.dataset.a](b.dataset.i));}
 function dash(){const late=S.members.filter(x=>bal(x.id).o>0),tot=S.payments.reduce((a,x)=>a+x.amount,0),c=S.cycle,nx=c&&c.order?c.order[(c.round||1)-1]:null;
- return `<div class=c><div class=mu>${t('tot')}</div><div class=big>${tot.toLocaleString()} ETB</div><div class=mu>${t('next')}: <b>${nx?esc(nm(nx)):'—'}</b> · ${t('round')} ${c?c.round||1:'—'}</div></div>
+ return `<div class=c><div class=mu>${t('tot')}</div><div class=big>${tot.toLocaleString()} ETB</div>${bar(tot,S.members.length*steps()*(c?c.amount:0))}<div class=mu>${t('next')}: <b>${nx?esc(nm(nx)):'—'}</b> · ${t('round')} ${c?c.round||1:'—'}</div></div>
  <div class=c><h2 class=er>${t('rem')} (${late.length})</h2>${late.map(x=>`<div class=r><span>${esc(x.name)}<br><span class=mu>${esc(x.phone)}</span></span><b class=er>${bal(x.id).o.toLocaleString()}</b></div>`).join('')||t('none')}</div>
- <div class=c><h2>${t('ok')}</h2>${S.members.filter(x=>bal(x.id).o==0).map(x=>`<div class=r>${esc(x.name)}</div>`).join('')||t('none')}</div>`}
+ <div class=c><h2>${t('ok')}</h2>${S.members.filter(x=>bal(x.id).o==0).map(x=>`<div class=r>${esc(x.name)}</div>`).join('')||t('none')}</div><div class=c><h2>${t('prog')}</h2>${S.members.map(x=>{const b=bal(x.id);return `<div>${esc(x.name)} <span class=mu>${b.p}/${b.e}</span>${bar(b.p,b.e)}</div>`}).join('')||t('none')}</div>`}
 function mfrm(self){return `<div class=c><h2>${self?t('reg'):t('add')}</h2><input id=n placeholder="${t('name')}"><input id=p type=tel placeholder="${t('phone')}"><input id=f inputmode=numeric placeholder="${t('fin')}"><input id=g placeholder="${t('gua')}"><label class=mu><input id=k type=checkbox style="width:auto"> ${t('priv')}</label><button data-a=addm data-i="${self?1:''}">${t('save')}</button></div>`}
 const A={
 async addm(self){const id=self?me:uid();const v=i=>document.getElementById(i).value.trim();if(!v('n')||v('f').length<8||!document.getElementById('k').checked)return alert(t('fin'));
@@ -95,7 +98,7 @@ function mem(){return mfrm(0)+`<div class=c>${S.members.map(x=>`<div class=r><sp
 function eq(){const c=S.cycle;
  const frm=admin?`<div class=c><input id=ca type=number placeholder="${t('amt')}" value="${c?c.amount:''}"><select id=cf>${['d','w','mo'].map(k=>`<option value="${k=='mo'?'m':k}" ${c&&c.freq==(k=='mo'?'m':k)?'selected':''}>${t(k)}</option>`).join('')}</select><input id=cs type=date value="${c?c.start:today()}"><input id=cr type=number placeholder="${t('round')}" value="${c?c.round||1:1}"><button data-a=savec>${t('save')}</button></div>`:'';
  if(!c)return frm+(admin?'':`<div class=c>${t('pend')}</div>`);
- return frm+`<div class=c><h2>${t('order')}</h2>${c.order.map((id,i)=>`<div class=r><span>${i+1}. ${esc(nm(id))} ${i+1==(c.round||1)?'◀':''}</span>${admin?`<button class=s data-a=up data-i=${i}>↑</button>`:''}</div>`).join('')}<div class=mu>${c.amount} ETB · ${fd(c.start)}</div></div>`}
+ return frm+`<div class=c><h2>${t('order')}</h2>${bar(c.round||1,c.order.length)}${c.order.map((id,i)=>`<div class=r><span>${i+1}. ${esc(nm(id))} ${i+1==(c.round||1)?'◀':''}</span>${admin?`<button class=s data-a=up data-i=${i}>↑</button>`:''}</div>`).join('')}<div class=mu>${c.amount} ETB · ${fd(c.start)}</div></div>`}
 function pay(){const rows=[...S.payments].sort((a,b)=>b.date>a.date?1:-1);
  return `<div class=c><select id=pm><option value="">${t('member')}</option>${S.members.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><input id=pa type=number placeholder="${t('amt')}" value="${S.cycle?S.cycle.amount:''}"><input id=pd type=date value="${today()}"><select id=px><option value=cash>${t('cash')}</option><option value=tele>${t('tele')}</option><option value=bank>${t('bank')}</option></select><button data-a=addp>${t('save')}</button></div>
  <div class=c>${rows.map(prow).join('')||t('none')}</div>`}
@@ -105,6 +108,6 @@ function ag(){const f=(i,p)=>`<input id=${i} placeholder="${p}">`;
  return `<div class=c>${f('a1',t('payer'))}${f('a2',t('recv'))}${f('a3',t('w1'))}${f('a4',t('w2'))}<input id=a5 type=number placeholder="${t('amt')}">${f('a6',t('words'))}<textarea id=a7 rows=2 placeholder="${t('rep')}"></textarea><button data-a=adda>${t('save')}</button></div><div class=c>${S.agreements.map(x=>`<div class=r><span>${esc(x.payer)} → ${esc(x.recv)}</span><button class=s data-a=ag data-i="${x.id}">${x.amt}</button></div>`).join('')||t('none')}</div>`}
 function agreement(x){return `<div class=np><button class=s data-a=back>← ${t('back')}</button> <button data-a=pr>${t('pr')}</button></div><div class=doc><h2 style="text-align:center">KAFI EQUB – ካፊ ዕቁብ<br>${t('agt')}</h2><p>${t('payer')}: <b>${esc(x.payer)}</b><br>${t('recv')}: <b>${esc(x.recv)}</b></p><p>${t('amt')}: <b>${x.amt} ETB</b> (${esc(x.words)})</p><p>${t('rep')}: ${esc(x.dates)}</p><p>${t('dflt')}</p>${[['payer',x.payer],['recv',x.recv],['w1',x.w1],['w2',x.w2]].map(([k,n])=>`<div><span class=sg>${t(k)}: ${esc(n)} — ${t('sign')}</span> <span class=sg style="width:40%">${t('fp')}</span></div>`).join('')}</div>`}
 function mine(){const ph=auth.currentUser.phoneNumber,mm=S.members.find(x=>x.id==me||x.phone==ph);if(!mm)return mfrm(1);const b=bal(mm.id);
- return `<div class=c><h2>${esc(mm.name)}</h2>${S.cycle?`<div class=g><div><div class=mu>${t('paid')}</div><div class=big>${b.p}</div></div><div><div class=mu>${t('owe')}</div><div class="big ${b.o?'er':''}">${b.o}</div></div></div>`:t('pend')}</div><div class=c>${S.payments.filter(x=>x.memberId==mm.id).map(prow).join('')||t('none')}</div>`}
+ return `<div class=c><h2>${esc(mm.name)}</h2>${S.cycle?bar(b.p,b.e)+'<div class=mu>'+t('prog')+' '+(b.e?Math.round(b.p*100/b.e):0)+'%'+(S.cycle.order&&S.cycle.order.includes(mm.id)?' · '+t('turn')+': #'+(S.cycle.order.indexOf(mm.id)+1):'')+'</div>':''}${S.cycle?`<div class=g><div><div class=mu>${t('paid')}</div><div class=big>${b.p}</div></div><div><div class=mu>${t('owe')}</div><div class="big ${b.o?'er':''}">${b.o}</div></div></div>`:t('pend')}</div><div class=c>${S.payments.filter(x=>x.memberId==mm.id).map(prow).join('')||t('none')}</div>`}
 init();
 </script></body></html>
