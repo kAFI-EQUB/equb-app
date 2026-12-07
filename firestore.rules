@@ -1,0 +1,10 @@
+rules_version='2';
+service cloud.firestore{match /databases/{d}/documents{
+ function ok(){return request.auth!=null;}
+ function adm(){return ok()&&request.auth.token.phone_number=='+251926357594';}
+ match /members/{id}{allow read:if ok();allow write:if adm()||(ok()&&request.auth.uid==id);}
+ match /fin/{id}{allow read,write:if adm()||(ok()&&request.auth.uid==id);}
+ match /payments/{id}{allow read:if ok();allow write:if adm();}
+ match /cycle/{id}{allow read:if ok();allow write:if adm();}
+ match /agreements/{id}{allow read,write:if adm();}
+}}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="am"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b6b45"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><title>KAFI EQUB – ካፊ ዕቁብ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1d2b22;--mu:#6b7a70;--pr:#1b6b45;--pt:#fff;--bd:#dde3dc;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111a15;--card:#19251e;--tx:#e8efea;--mu:#93a499;--pr:#4cc38a;--pt:#06130c;--bd:#2a3a31;--er:#f2b8b5}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 'Noto Sans Ethiopic',system-ui,sans-serif;padding-bottom:70px}
+header{background:var(--pr);color:var(--pt);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+h1{font-size:18px;margin:0}main{padding:12px;max-width:640px;margin:auto}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.c h2{font-size:16px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}.er{color:var(--er)}
+input,select,textarea,button{font:inherit;width:100%;padding:10px;margin:4px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+button{background:var(--pr);color:var(--pt);border:0;font-weight:700;cursor:pointer;width:auto;padding:10px 16px}
+button.s{background:var(--bd);color:var(--tx)}header button{background:#ffffff33;color:var(--pt);padding:6px 12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;font-size:12px;padding:10px 2px}nav button.a{color:var(--pr)}
+.r{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.r:last-child{border:0}
+.big{font-size:26px;font-weight:700;color:var(--pr)}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.doc{background:#fff;color:#000;padding:16px;border:1px solid #000;font-size:13px;line-height:1.6}.sg{display:inline-block;width:45%;border-top:1px solid #000;margin-top:34px;font-size:12px}
+@media print{header,nav,.np{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}@page{size:A4;margin:12mm}}
+</style></head><body>
+<header><h1>KAFI EQUB – ካፊ ዕቁብ</h1><span><button id="lg"></button> <button id="so">⎋</button></span></header>
+<main id="m">…</main><nav id="nv" class="np"></nav>
+<script>
+const T={
+dash:['ዳሽቦርድ','Dashboard'],mem:['አባላት','Members'],eq:['ዕቁብ','Equb'],pay:['ክፍያ','Payments'],ag:['ስምምነት','Agreements'],me:['የእኔ','Mine'],
+name:['ስም','Name'],phone:['ስልክ','Phone'],fin:['ፋይዳ FIN (ግዴታ)','Fayda FIN (required)'],gua:['ዋስ (አማራጭ)','Guarantor (optional)'],
+priv:['የፋይዳ መረጃዎ በሚስጥር ይያዛል፤ ለዕቁብ አስተዳደር ብቻ ይውላል። እስማማለሁ።','Your Fayda data is kept private and used only for equb administration. I agree.'],
+save:['አስቀምጥ','Save'],amt:['መጠን (ብር)','Amount (ETB)'],freq:['ጊዜ','Schedule'],d:['ዕለታዊ','Daily'],w:['ሳምንታዊ','Weekly'],mo:['ወርሃዊ','Monthly'],
+start:['መጀመሪያ ቀን','Start date'],order:['የዕጣ ቅደም ተከተል','Payout order'],round:['የአሁኑ ዙር','Current round'],next:['ቀጣይ ተቀባይ','Next payout'],
+tot:['ጠቅላላ የተሰበሰበ','Total collected'],late:['ያለፈባቸው','Late'],ok:['የከፈሉ','Paid up'],owe:['ቀሪ','Owes'],none:['ምንም የለም','None'],
+cash:['ጥሬ ገንዘብ','Cash'],tele:['ቴሌብር','Telebirr'],bank:['ባንክ','Bank'],mth:['መንገድ','Method'],date:['ቀን','Date'],member:['አባል','Member'],
+rc:['ደረሰኝ','Receipt'],pr:['አትም / PDF','Print / PDF'],back:['ተመለስ','Back'],payer:['ከፋይ','Payer'],recv:['ተቀባይ','Receiver'],w1:['ምስክር 1','Witness 1'],w2:['ምስክር 2','Witness 2'],
+words:['መጠን በፊደል','Amount in words'],rep:['የመክፈያ ቀኖች','Repayment dates'],sign:['ፊርማ','Signature'],fp:['የጣት አሻራ','Fingerprint'],
+agt:['የቅድሚያ ክፍያ ስምምነት','Advance Payment Agreement'],dflt:['በጊዜው ካልተከፈለ ተበዳሪው ሙሉውን ቀሪ ገንዘብ ወዲያውኑ የመክፈል እና የሕግ ወጪዎችን የመሸፈን ግዴታ አለበት።','If payment is not made on time, the payer must immediately repay the full balance and cover legal costs.'],
+ex:['ውሳኔ','Admin'],in:['ግባ','Sign in'],out:['ውጣ','Menu'],reg:['ራስዎን ይመዝገቡ','Register yourself'],rem:['ማስታወሻ: ክፍያ የደረሰባቸው','Reminders: due / overdue'],
+nol:['ለመግባት በClaude መለያዎ ይግቡ።','Please sign in with your Claude account.'],pend:['አስተዳዳሪው እስኪያስገባ ድረስ ይጠብቁ።','Waiting for the administrator to set up the equb.'],
+paid:['የከፈሉት','Paid'],exp:['መከፈል የነበረበት','Expected'],add:['ጨምር','Add'],ref:['ማጣቀሻ','Ref']};
+let L=localStorage.getItem('l')||'am';try{}catch(e){}
+const t=k=>T[k]?T[k][L=='am'?0:1]:k;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EM=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'];
+const EN=['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit','Megabit','Miazia','Ginbot','Sene','Hamle','Nehase','Pagume'];
+function eth(s){const p=s.split('-').map(Number),j=Math.floor(Date.UTC(p[0],p[1]-1,p[2])/864e5)+2440588-1723856,e=Math.floor(j/1461),r=j%1461,n=r%365+365*Math.floor(r/1460),y=4*e+Math.floor(r/365)-Math.floor(r/1460),m=Math.floor(n/30);return (L=='am'?EM:EN)[m]+' '+(n%30+1)+', '+y}
+const fd=s=>s?s+' ('+eth(s)+')':'';
+const today=()=>new Date().toISOString().slice(0,10);
+let db,me,admin=false,tab='dash',view=null,S={members:[],payments:[],agreements:[],cycle:null,ready:false};
+const m=document.getElementById('m');
+const nm=id=>(S.members.find(x=>x.id==id)||{}).name||'?';
+const uid=()=>Math.random().toString(36).slice(2,10);
+function steps(){const c=S.cycle;if(!c)return 0;const st={d:1,w:7,m:30}[c.freq]||7,n=Math.floor((Date.parse(today())-Date.parse(c.start))/864e5);return n<0?0:Math.floor(n/st)+1}
+function bal(id){const c=S.cycle;if(!c)return{e:0,p:0,o:0};const e=steps()*c.amount,p=S.payments.filter(x=>x.memberId==id).reduce((a,x)=>a+x.amount,0);return{e,p,o:Math.max(0,e-p)}}
+function sub(col,k){db.collection(col).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>{})}
+const CFG={apiKey:"AIzaSyBizT8d2N48LySavKTtC_PKcXHfV6Ain1M",authDomain:"kafi-equb.firebaseapp.com",projectId:"kafi-equb",storageBucket:"kafi-equb.firebasestorage.app",messagingSenderId:"532822923553",appId:"1:532822923553:web:14eb096cc95f52535c0660",admin:"+251926357594"};
+firebase.initializeApp(CFG);const auth=firebase.auth(),fs=firebase.firestore();fs.enablePersistence().catch(()=>{});let subd=0,conf;
+function login(){m.innerHTML=`<div class=c><h2>${t('in')}</h2><input id=ph type=tel placeholder="+2519XXXXXXXX"><button id=sc>SMS</button><div id=cd style="display:none"><input id=co inputmode=numeric placeholder="Code"><button id=vc>OK</button></div></div>`;
+ const v=new firebase.auth.RecaptchaVerifier('sc',{size:'invisible'});
+ document.getElementById('sc').onclick=()=>auth.signInWithPhoneNumber(document.getElementById('ph').value.trim(),v).then(r=>{conf=r;document.getElementById('cd').style.display='block'}).catch(e=>alert(e.message));
+ document.getElementById('vc').onclick=()=>conf.confirm(document.getElementById('co').value.trim()).catch(e=>alert(e.message))}
+function init(){
+ document.getElementById('lg').onclick=()=>{L=L=='am'?'en':'am';localStorage.setItem('l',L);draw()};
+ document.getElementById('so').onclick=()=>auth.signOut();
+ auth.onAuthStateChanged(u=>{if(!u){db=null;document.getElementById('nv').innerHTML='';return login()}
+  me=u.uid;admin=u.phoneNumber===CFG.admin;tab=admin?'dash':'me';db=fs;
+  if(!subd){subd=1;sub('members','members');sub('payments','payments');if(admin)sub('agreements','agreements');
+  db.collection('cycle').doc('main').onSnapshot(s=>{S.cycle=s.exists?s.data():null;S.ready=true;draw()},()=>{})}
+  draw()});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}
+function nav(){const a=admin?['dash','mem','eq','pay','ag']:['me','eq'];
+ document.getElementById('nv').innerHTML=a.map(k=>`<button class="${tab==k?'a':''}" data-t="${k}">${t(k)}</button>`).join('');
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;view=null;draw()})}
+function draw(){document.getElementById('lg').textContent=L=='am'?'EN':'አማ';if(!db){return}nav();
+ const f={dash,mem,eq,pay,ag,me:mine}[tab];m.innerHTML=view?view():f();bind()}
+function bind(){m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>A[b.dataset.a](b.dataset.i));}
+function dash(){const late=S.members.filter(x=>bal(x.id).o>0),tot=S.payments.reduce((a,x)=>a+x.amount,0),c=S.cycle,nx=c&&c.order?c.order[(c.round||1)-1]:null;
+ return `<div class=c><div class=mu>${t('tot')}</div><div class=big>${tot.toLocaleString()} ETB</div><div class=mu>${t('next')}: <b>${nx?esc(nm(nx)):'—'}</b> · ${t('round')} ${c?c.round||1:'—'}</div></div>
+ <div class=c><h2 class=er>${t('rem')} (${late.length})</h2>${late.map(x=>`<div class=r><span>${esc(x.name)}<br><span class=mu>${esc(x.phone)}</span></span><b class=er>${bal(x.id).o.toLocaleString()}</b></div>`).join('')||t('none')}</div>
+ <div class=c><h2>${t('ok')}</h2>${S.members.filter(x=>bal(x.id).o==0).map(x=>`<div class=r>${esc(x.name)}</div>`).join('')||t('none')}</div>`}
+function mfrm(self){return `<div class=c><h2>${self?t('reg'):t('add')}</h2><input id=n placeholder="${t('name')}"><input id=p type=tel placeholder="${t('phone')}"><input id=f inputmode=numeric placeholder="${t('fin')}"><input id=g placeholder="${t('gua')}"><label class=mu><input id=k type=checkbox style="width:auto"> ${t('priv')}</label><button data-a=addm data-i="${self?1:''}">${t('save')}</button></div>`}
+const A={
+async addm(self){const id=self?me:uid();const v=i=>document.getElementById(i).value.trim();if(!v('n')||v('f').length<8||!document.getElementById('k').checked)return alert(t('fin'));
+ await db.collection('members').doc(id).set({name:v('n'),phone:v('p'),f4:v('f').slice(-4),guarantor:v('g')});await db.collection('fin').doc(id).set({fin:v('f')})},
+async delm(i){if(confirm('?')){await db.collection('members').doc(i).delete();await db.collection('fin').doc(i).delete()}},
+async savec(){const v=i=>document.getElementById(i).value;await db.collection('cycle').doc('main').set({amount:+v('ca'),freq:v('cf'),start:v('cs'),round:+v('cr')||1,order:S.cycle?.order||S.members.map(x=>x.id)})},
+async up(i){const o=[...S.cycle.order];i=+i;if(i>0){[o[i-1],o[i]]=[o[i],o[i-1]];await db.collection('cycle').doc('main').update({order:o})}},
+async addp(){const v=i=>document.getElementById(i).value;if(!v('pm')||!(+v('pa')>0))return;const id=uid();await db.collection('payments').doc(id).set({memberId:v('pm'),amount:+v('pa'),date:v('pd')||today(),method:v('px'),no:S.payments.length+1});view=null;draw()},
+rc(i){view=()=>receipt(S.payments.find(x=>x.id==i))},
+async adda(){const v=i=>document.getElementById(i).value;const id=uid();await db.collection('agreements').doc(id).set({payer:v('a1'),recv:v('a2'),w1:v('a3'),w2:v('a4'),amt:+v('a5'),words:v('a6'),dates:v('a7')});},
+ag(i){view=()=>agreement(S.agreements.find(x=>x.id==i))},
+back(){view=null;draw()},pr(){window.print()}};
+function mem(){return mfrm(0)+`<div class=c>${S.members.map(x=>`<div class=r><span>${esc(x.name)} · ${esc(x.phone)}<br><span class=mu>FIN ••••${esc(x.f4)}${x.guarantor?' · '+t('gua').split(' ')[0]+': '+esc(x.guarantor):''}</span></span><button class=s data-a=delm data-i="${x.id}">✕</button></div>`).join('')||t('none')}</div>`}
+function eq(){const c=S.cycle;
+ const frm=admin?`<div class=c><input id=ca type=number placeholder="${t('amt')}" value="${c?c.amount:''}"><select id=cf>${['d','w','mo'].map(k=>`<option value="${k=='mo'?'m':k}" ${c&&c.freq==(k=='mo'?'m':k)?'selected':''}>${t(k)}</option>`).join('')}</select><input id=cs type=date value="${c?c.start:today()}"><input id=cr type=number placeholder="${t('round')}" value="${c?c.round||1:1}"><button data-a=savec>${t('save')}</button></div>`:'';
+ if(!c)return frm+(admin?'':`<div class=c>${t('pend')}</div>`);
+ return frm+`<div class=c><h2>${t('order')}</h2>${c.order.map((id,i)=>`<div class=r><span>${i+1}. ${esc(nm(id))} ${i+1==(c.round||1)?'◀':''}</span>${admin?`<button class=s data-a=up data-i=${i}>↑</button>`:''}</div>`).join('')}<div class=mu>${c.amount} ETB · ${fd(c.start)}</div></div>`}
+function pay(){const rows=[...S.payments].sort((a,b)=>b.date>a.date?1:-1);
+ return `<div class=c><select id=pm><option value="">${t('member')}</option>${S.members.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><input id=pa type=number placeholder="${t('amt')}" value="${S.cycle?S.cycle.amount:''}"><input id=pd type=date value="${today()}"><select id=px><option value=cash>${t('cash')}</option><option value=tele>${t('tele')}</option><option value=bank>${t('bank')}</option></select><button data-a=addp>${t('save')}</button></div>
+ <div class=c>${rows.map(prow).join('')||t('none')}</div>`}
+const prow=x=>`<div class=r><span>${esc(nm(x.memberId))}<br><span class=mu>${x.date} · ${t(x.method)}</span></span><span><b>${x.amount}</b> <button class=s data-a=rc data-i="${x.id}">${t('rc')}</button></span></div>`;
+function receipt(x){return `<div class="np"><button class=s data-a=back>← ${t('back')}</button> <button data-a=pr>${t('pr')}</button></div><div class=doc><h2 style="text-align:center">KAFI EQUB – ካፊ ዕቁብ<br>${t('rc')} #${esc(x.no||'')}</h2><p>${t('member')}: <b>${esc(nm(x.memberId))}</b></p><p>${t('amt')}: <b>${x.amount} ETB</b></p><p>${t('date')}: ${fd(x.date)}</p><p>${t('mth')}: ${t(x.method)}</p><span class=sg>${t('sign')}</span></div>`}
+function ag(){const f=(i,p)=>`<input id=${i} placeholder="${p}">`;
+ return `<div class=c>${f('a1',t('payer'))}${f('a2',t('recv'))}${f('a3',t('w1'))}${f('a4',t('w2'))}<input id=a5 type=number placeholder="${t('amt')}">${f('a6',t('words'))}<textarea id=a7 rows=2 placeholder="${t('rep')}"></textarea><button data-a=adda>${t('save')}</button></div><div class=c>${S.agreements.map(x=>`<div class=r><span>${esc(x.payer)} → ${esc(x.recv)}</span><button class=s data-a=ag data-i="${x.id}">${x.amt}</button></div>`).join('')||t('none')}</div>`}
+function agreement(x){return `<div class=np><button class=s data-a=back>← ${t('back')}</button> <button data-a=pr>${t('pr')}</button></div><div class=doc><h2 style="text-align:center">KAFI EQUB – ካፊ ዕቁብ<br>${t('agt')}</h2><p>${t('payer')}: <b>${esc(x.payer)}</b><br>${t('recv')}: <b>${esc(x.recv)}</b></p><p>${t('amt')}: <b>${x.amt} ETB</b> (${esc(x.words)})</p><p>${t('rep')}: ${esc(x.dates)}</p><p>${t('dflt')}</p>${[['payer',x.payer],['recv',x.recv],['w1',x.w1],['w2',x.w2]].map(([k,n])=>`<div><span class=sg>${t(k)}: ${esc(n)} — ${t('sign')}</span> <span class=sg style="width:40%">${t('fp')}</span></div>`).join('')}</div>`}
+function mine(){const ph=auth.currentUser.phoneNumber,mm=S.members.find(x=>x.id==me||x.phone==ph);if(!mm)return mfrm(1);const b=bal(mm.id);
+ return `<div class=c><h2>${esc(mm.name)}</h2>${S.cycle?`<div class=g><div><div class=mu>${t('paid')}</div><div class=big>${b.p}</div></div><div><div class=mu>${t('owe')}</div><div class="big ${b.o?'er':''}">${b.o}</div></div></div>`:t('pend')}</div><div class=c>${S.payments.filter(x=>x.memberId==mm.id).map(prow).join('')||t('none')}</div>`}
+init();
+</script></body></html>
